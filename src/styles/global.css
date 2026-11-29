@@ -142,3 +142,137 @@ body {
   background: var(--color-brand-200);
   color: var(--color-stone-900);
 }
+
+/* Blog article body — typography for rendered Markdown.
+   (Replaces the former `prose` classes; @tailwindcss/typography is not installed.) */
+.article-content {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-stone-700);
+  overflow-wrap: break-word;
+}
+@media (min-width: 1024px) {
+  .article-content {
+    font-size: 1.125rem;
+  }
+}
+.article-content > :first-child {
+  margin-top: 0;
+}
+.article-content > :last-child {
+  margin-bottom: 0;
+}
+.article-content p {
+  margin-block: 1.25em;
+}
+.article-content h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--color-stone-900);
+  margin-top: 2.25em;
+  margin-bottom: 0.75em;
+}
+@media (min-width: 1024px) {
+  .article-content h2 {
+    font-size: 1.875rem;
+  }
+}
+.article-content h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--color-stone-900);
+  margin-top: 1.75em;
+  margin-bottom: 0.5em;
+}
+.article-content h2 + *,
+.article-content h3 + * {
+  margin-top: 0;
+}
+.article-content strong {
+  font-weight: 600;
+  color: var(--color-stone-900);
+}
+.article-content a {
+  color: var(--color-brand-600);
+  text-decoration: underline;
+  text-decoration-color: var(--color-brand-200);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.article-content a:hover {
+  color: var(--color-brand-500);
+  text-decoration-color: var(--color-brand-500);
+}
+.article-content ul,
+.article-content ol {
+  margin-block: 1.25em;
+  padding-left: 1.5em;
+}
+.article-content ul {
+  list-style-type: disc;
+}
+.article-content ol {
+  list-style-type: decimal;
+}
+.article-content li {
+  margin-block: 0.5em;
+  padding-left: 0.25em;
+}
+.article-content li::marker {
+  color: var(--color-brand-500);
+}
+.article-content ol > li::marker {
+  font-weight: 600;
+}
+.article-content li > p {
+  margin-block: 0.5em;
+}
+.article-content blockquote {
+  margin-block: 1.75em;
+  padding: 0.25em 0 0.25em 1.25em;
+  border-left: 3px solid var(--color-brand-400);
+  color: var(--color-stone-600);
+  font-style: italic;
+}
+.article-content img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-stone-200);
+}
+.article-content p:has(> img:only-child) {
+  margin-block: 2.25em;
+}
+.article-content hr {
+  margin-block: 2.5em;
+  border-color: var(--color-stone-200);
+}
+.article-content table {
+  width: 100%;
+  margin-block: 1.75em;
+  border-collapse: collapse;
+  font-size: 0.9375em;
+}
+.article-content th,
+.article-content td {
+  padding: 0.5em 0.75em;
+  border-bottom: 1px solid var(--color-stone-200);
+  text-align: left;
+}
+.article-content th {
+  font-weight: 600;
+  color: var(--color-stone-900);
+}
+.article-content code {
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: var(--color-stone-100);
+}
