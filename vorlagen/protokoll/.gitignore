@@ -1,0 +1,6 @@
+# Erzeugte Dokumente gehoeren nicht ins Repository
+*.pdf
+*.png
+!assets/*.png
+# Echte Protokolle nicht versehentlich einchecken
+daten/
