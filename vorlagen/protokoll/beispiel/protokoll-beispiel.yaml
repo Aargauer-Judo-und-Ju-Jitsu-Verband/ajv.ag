@@ -1,0 +1,86 @@
+# Beispiel mit Fantasiedaten. Alle Namen, Betraege und Beschluesse sind frei erfunden.
+titel: Vorstandssitzung
+sitzungsnummer: 5-2026
+datum: 2026-12-09
+ort: Vereinslokal Muster, Musterstrasse 1, 5000 Beispielhausen
+beginn: "19:30"
+ende: "21:45"
+protokoll: Erika Muster
+status: Entwurf
+
+anwesend:
+  - Hans Beispiel (Präsident)
+  - Erika Muster (Aktuarin)
+  - Peter Probe (Kassier)
+  - Lena Vorlage (Technische Leiterin)
+  - Max Demo (Jugend)
+entschuldigt:
+  - Sabine Fiktiv (Beisitzerin)
+
+traktanden:
+  - nr: 1
+    titel: Begrüssung und Genehmigung der Traktandenliste
+    typ: Info
+    notizen: Der Präsident begrüsst die Anwesenden. Die Traktandenliste wird ohne Änderungen genehmigt.
+
+  - nr: 2
+    titel: Protokoll der Sitzung 4-2026
+    typ: Entscheid
+    notizen: Das Protokoll wurde vorgängig per E-Mail verschickt. Es gingen keine Einwände ein.
+    beschluss: Das Protokoll der Sitzung 4-2026 wird einstimmig genehmigt.
+
+  - nr: 3
+    titel: Kantonalkader 2027
+    typ: Diskussion
+    notizen:
+      - Die Technische Leiterin stellt die Planung der Trainings für 2027 vor.
+      - Die Termine werden auf der Website veröffentlicht.
+      - text: Zwei Kandidaten sind im Gespräch. Die Namen werden erst nach Rücksprache bekannt gegeben.
+        intern: true
+    betrag: 3200
+    beschluss: Der Vorstand beauftragt die Technische Leiterin, die Kadertrainings 2027 gemäss Vorschlag zu planen.
+    beschluss_extern: Die Kadertrainings 2027 werden gemäss Vorschlag der Technischen Leiterin geplant. Die Termine folgen auf ajv.ag.
+
+  - nr: 4
+    titel: Jahresbudget 2027
+    typ: Entscheid
+    notizen:
+      - Der Kassier präsentiert den Budgetentwurf.
+      - Der Beitrag an den Kaderbetrieb wird um CHF 500.00 erhöht.
+      - text: Die Reserven betragen per Stichtag CHF 18'450.75.
+        intern: true
+    betrag: 41250.5
+    beschluss: Das Budget 2027 mit Ausgaben von CHF 41'250.50 wird mit 4 Ja-Stimmen und 1 Enthaltung genehmigt.
+    beschluss_extern: Der Vorstand genehmigt das Budget 2027. Die Details werden an der Delegiertenversammlung präsentiert.
+
+  - nr: 5
+    titel: Personelles
+    typ: Diskussion
+    intern: true
+    notizen: Der Vorstand bespricht eine mögliche Nachfolge im Amt der Beisitzerin. Es wird vertraulich behandelt.
+    beschluss: Der Vorstand holt bis zur nächsten Sitzung ein Gespräch mit der Beisitzerin ein.
+
+  - nr: 6
+    titel: Verschiedenes
+    typ: Info
+    notizen:
+      - Die Mitgliederclubs erhalten die Einladung zur Delegiertenversammlung bis Ende Januar.
+      - Der Jugendverantwortliche meldet drei neue Anfragen für Trainingslager.
+
+pendenzen:
+  - aufgabe: Budgetentwurf 2027 überarbeiten und verteilen
+    verantwortlich: Peter Probe
+    faellig: 2027-01-10
+  - aufgabe: Einladung zur Delegiertenversammlung verschicken
+    verantwortlich: Erika Muster
+    faellig: 2027-01-31
+  - aufgabe: Kadertrainings 2027 planen
+    verantwortlich: Lena Vorlage
+    faellig: 2027-02-15
+
+naechste_sitzung:
+  datum: 2027-01-13
+  beginn: "19:30"
+  ort: Vereinslokal Muster, Beispielhausen
+
+freigabevermerk: Der Entwurf wird an der nächsten Vorstandssitzung zur Genehmigung vorgelegt.
