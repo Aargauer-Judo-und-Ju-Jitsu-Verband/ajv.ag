@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EventList from '../components/EventList.astro';
+import plannedEvents from '../data/planned-events.json';
 ---
 
 <BaseLayout title="Veranstaltungen" description="Alle Wettkämpfe, Kurse und Trainings des Aargauer Judo und Ju-Jitsu Verbands. Aargauer Einzelmeisterschaften, Ju-Jitsu Day, Stützpunkttrainings und mehr.">
@@ -29,4 +30,29 @@ import EventList from '../components/EventList.astro';
       </div>
     </div>
   </section>
+
+  <!-- Geplante Anlässe ohne fixes Datum (aus src/data/planned-events.json).
+       Ohne Einträge wird der ganze Abschnitt nicht gerendert. -->
+  {plannedEvents.length > 0 && (
+    <section class="pb-20 lg:pb-28" aria-labelledby="geplant-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white border border-stone-200 rounded-lg p-6 lg:p-8 shadow-lg">
+          <h2 id="geplant-heading" class="font-display text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">
+            Geplant (Termin folgt)
+          </h2>
+          <ul class="mt-4 divide-y divide-stone-200" role="list">
+            {plannedEvents.map((ev) => (
+              <li class="py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
+                <div class="min-w-0">
+                  <h3 class="font-display text-lg font-semibold text-stone-900 leading-snug break-words">{ev.title}</h3>
+                  {ev.note && <p class="mt-1 text-sm text-stone-500">{ev.note}</p>}
+                </div>
+                <p class="text-sm font-semibold text-brand-600 sm:text-right sm:flex-shrink-0">{ev.period}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>
