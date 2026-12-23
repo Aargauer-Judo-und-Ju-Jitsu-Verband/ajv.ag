@@ -29,7 +29,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           zwischen den lokalen Vereinen und dem Schweizerischen Judo und Ju-Jitsu Verband (SJV).
         </p>
         <p>
-          Wir fördern Judo und Ju-Jitsu auf allen Wettkampfstufen — vom Nachwuchs bis zum
+          Wir fördern Judo und Ju-Jitsu auf allen Wettkampfstufen, vom Nachwuchs bis zum
           Spitzensport. Dabei stehen die Werte Respekt, Disziplin, Mut und Freundschaft
           im Zentrum unserer Arbeit.
         </p>
@@ -38,28 +38,51 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <p class="text-xs font-semibold text-brand-500 uppercase tracking-[0.3em] mb-3">Aufgaben</p>
           <h2 class="font-display font-bold text-3xl lg:text-4xl text-stone-900 heading-accent">Unsere Aufgaben</h2>
         </div>
-        <ul class="space-y-3 mt-6">
-          <li class="flex items-start gap-3">
-            <div class="w-1.5 h-1.5 bg-brand-400 mt-2.5 shrink-0"></div>
-            <span>Organisation kantonaler Wettkämpfe und Meisterschaften</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <div class="w-1.5 h-1.5 bg-brand-400 mt-2.5 shrink-0"></div>
-            <span>Aus- und Weiterbildung von Trainern und Kampfrichtern</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <div class="w-1.5 h-1.5 bg-brand-400 mt-2.5 shrink-0"></div>
-            <span>Förderung des Nachwuchses</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <div class="w-1.5 h-1.5 bg-brand-400 mt-2.5 shrink-0"></div>
-            <span>Vertretung der Aargauer Vereine beim SJV</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <div class="w-1.5 h-1.5 bg-brand-400 mt-2.5 shrink-0"></div>
-            <span>Koordination gemeinsamer Veranstaltungen</span>
-          </li>
-        </ul>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+          {[
+            { title: 'Wettkämpfe', desc: 'Aargauer Einzelmeisterschaften (AEM) und weitere Turniere' },
+            { title: 'Kurse & Weiterbildung', desc: 'Technikkurse, Aargauer Ju-Jitsu-Day sowie Aus- und Weiterbildung von Trainern und Kampfrichtern' },
+            { title: 'Nachwuchs & Kantonalkader', desc: 'Förderung junger Judoka von U11 bis U15 mit wöchentlichen Stützpunkttrainings' },
+            { title: 'Gemeinschaft & Vertretung', desc: '14 Vereine im Kanton Aargau, Vertretung beim SJV und gemeinsamer Austausch' },
+          ].map((item) => (
+            <div class="bg-stone-50 border border-stone-200 rounded-lg p-5 card-hover">
+              <div class="w-8 h-0.5 bg-brand-500 mb-4 rounded-full"></div>
+              <h3 class="font-display text-lg font-bold text-stone-900">{item.title}</h3>
+              <p class="mt-2 text-sm text-stone-500 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="pt-4">
+          <p class="text-xs font-semibold text-brand-500 uppercase tracking-[0.3em] mb-3">Mehr erfahren</p>
+          <h2 class="font-display font-bold text-3xl lg:text-4xl text-stone-900 heading-accent">Der AJV im Überblick</h2>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          {[
+            { label: 'Vorstand', href: '/vorstand' },
+            { label: 'Vereine', href: '/vereine' },
+            { label: 'Kantonalkader', href: '/kantonalkader' },
+            { label: 'Veranstaltungen', href: '/veranstaltungen' },
+          ].map((link) => (
+            <a
+              href={link.href}
+              class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-stone-200 rounded-md text-sm font-semibold text-brand-600 hover:border-brand-300 hover:text-brand-700 transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="/downloads/AJV-Statuten-April-2025.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-stone-200 rounded-md text-sm font-semibold text-brand-600 hover:border-brand-300 hover:text-brand-700 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Statuten (PDF)
+          </a>
+        </div>
 
         <div class="pt-4">
           <p class="text-xs font-semibold text-brand-500 uppercase tracking-[0.3em] mb-3">Gemeinschaft</p>
