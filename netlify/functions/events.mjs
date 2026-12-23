@@ -68,16 +68,26 @@ function sanitizeAndLinkify(html) {
     .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
     .replace(/(href|src)\s*=\s*("|')\s*javascript:[^"']*\2/gi, '$1=$2#$2');
 
-  // Linkify bare http(s) URLs that are NOT already inside an href="...".
-  out = out.replace(
-    /(href="[^"]*")|(https?:\/\/[^\s<>"']+)/gi,
-    (match, hrefAttr, bareUrl) => {
-      if (hrefAttr) return hrefAttr; // leave existing links untouched
+  // Linkify bare http(s) URLs, but only in text OUTSIDE of existing <a>...</a>
+  // elements and never inside HTML tags (e.g. href="..."). Webling may already
+  // deliver <a href="...">https://...</a>, whose link text must not be wrapped
+  // in a second <a>. Tags may span several lines and use any letter case.
+  // The tokenizer splits the string into comments, tags and text runs.
+  let anchorDepth = 0;
+  out = out.replace(/<!--[\s\S]*?-->|<[^>]*>|[^<]+|</g, (part) => {
+    if (part.startsWith('<!--')) return part;
+    if (part.startsWith('<')) {
+      if (/^<\s*a(?=[\s/>]|$)/i.test(part)) anchorDepth++;
+      else if (/^<\s*\/\s*a\s*>/i.test(part)) anchorDepth = Math.max(0, anchorDepth - 1);
+      return part; // tags (incl. attributes) stay untouched
+    }
+    if (anchorDepth > 0) return part; // text inside an existing link
+    return part.replace(/https?:\/\/[^\s<>"']+/gi, (bareUrl) => {
       const clean = bareUrl.replace(/[.,;:)]+$/, ''); // don't swallow trailing punctuation
       const trailing = bareUrl.slice(clean.length);
       return `<a href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${trailing}`;
-    }
-  );
+    });
+  });
 
   return out.trim();
 }
